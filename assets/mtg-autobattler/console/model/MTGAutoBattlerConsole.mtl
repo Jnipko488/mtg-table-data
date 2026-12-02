@@ -1,0 +1,52 @@
+# Blender 4.2.9 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl M_Face
+Ns 336.400055
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Console_Face.png
+map_Ke Console_Emission.png
+
+newmtl M_Gold
+Ns 518.400024
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.580000 0.250000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+
+newmtl M_PillEnd
+Ns 608.399963
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Pill_End.png
+map_Ke Pill_End_Emission.png
+
+newmtl M_PillStart
+Ns 608.399963
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Pill_Start.png
+map_Ke Pill_Start_Emission.png
+
+newmtl M_Trim
+Ns 302.500000
+Ka 0.600000 0.600000 0.600000
+Kd 0.100000 0.110000 0.170000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
