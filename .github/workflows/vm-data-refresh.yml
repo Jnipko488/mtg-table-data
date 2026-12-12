@@ -1,0 +1,44 @@
+name: Refresh vending machine card data
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"   # weekly, Mondays 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vm-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild image-source data from Scryfall
+        run: python3 tools/build_vm_data.py --repo .
+
+      - name: Sanity-check the vending data
+        run: python3 tools/check_vm_data.py . HEAD
+
+      - name: Commit if something changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vm_images_v3.txt tools/vm_image_status.json vm_core_v3.txt vm_sets*_v3.txt
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git diff --cached --stat
+            git commit -m "Refresh vending machine data from Scryfall ($(date -u +%Y-%m-%d))"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
