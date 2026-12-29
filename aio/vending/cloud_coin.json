@@ -1,0 +1,65 @@
+{
+  "ObjectStates": [
+    {
+      "GUID": "a28d84",
+      "Name": "Custom_Assetbundle",
+      "Transform": {
+        "posX": -0.443983972,
+        "posY": 3.12326741,
+        "posZ": -10.7500677,
+        "rotX": 358.6984,
+        "rotY": -0.00240150862,
+        "rotZ": 359.460083,
+        "scaleX": 1.84999931,
+        "scaleY": 1.84999931,
+        "scaleZ": 1.84999931
+      },
+      "Nickname": "Gold Shop Coin",
+      "Description": "",
+      "GMNotes": "ROGUELITE_SHOP_COIN",
+      "AltLookAngle": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "ColorDiffuse": {
+        "r": 0.9098039,
+        "g": 0.6666667,
+        "b": 0.149015725
+      },
+      "Tags": [
+        "RogueliteShopCoin"
+      ],
+      "LayoutGroupSortIndex": 0,
+      "Value": 0,
+      "Locked": false,
+      "Grid": true,
+      "Snap": true,
+      "IgnoreFoW": false,
+      "MeasureMovement": false,
+      "DragSelectable": true,
+      "Autoraise": true,
+      "Sticky": true,
+      "Tooltip": true,
+      "GridProjection": false,
+      "HideWhenFaceDown": false,
+      "Hands": false,
+      "CustomAssetbundle": {
+        "AssetbundleURL": "https://steamusercontent-a.akamaihd.net/ugc/14085761669949117817/054A9D1D8EE7CD91AE4A4705F9171BAF0F4E8427/",
+        "AssetbundleSecondaryURL": "",
+        "MaterialIndex": 0,
+        "TypeIndex": 3,
+        "LoopingEffectIndex": 0
+      },
+      "LuaScript": "HIGHLIGHT=\"None\"\nlastFace=0\nfunction onLoad(saved)\n if saved and saved~=\"\" then HIGHLIGHT=saved end\n lastFace=tableFace()\n rebuildMenu()\n stripOldRings()\n applyHighlight()\nend\nfunction onSave() return HIGHLIGHT or \"None\" end\nfunction onDestroy() stripOldRings() end\nfunction rebuildMenu()\n self.clearContextMenu()\n self.addContextMenuItem(\"Highlight/Red\",function() setHighlight(\"Red\") end,false)\n self.addContextMenuItem(\"Highlight/Blue\",function() setHighlight(\"Blue\") end,false)\n self.addContextMenuItem(\"Highlight/White\",function() setHighlight(\"White\") end,false)\n self.addContextMenuItem(\"Highlight/Yellow\",function() setHighlight(\"Yellow\") end,false)\n self.addContextMenuItem(\"Highlight/None\",function() setHighlight(\"None\") end,false)\nend\nfunction setHighlight(name)\n HIGHLIGHT=name or \"None\"\n applyHighlight()\nend\nfunction tableFace()\n local up=self.getTransformUp()\n if (up.y or 0)>=0 then return -1 end\n return 1\nend\nfunction stripOldRings()\n pcall(function() self.highlightOff() end)\n pcall(function() self.UI.setXml(\"\") end)\n pcall(function()\n  local atts=self.getAttachments() or {}\n  for i=#atts,1,-1 do\n   local a=atts[i]\n   if (a.name or \"\")==\"CoinHighlightRing\" then\n    local obj=self.removeAttachment(a.index)\n    if obj then destroyObject(obj) end\n   end\n  end\n end)\nend\nfunction applyHighlight()\n stripOldRings()\n self.clearButtons()\n if not HIGHLIGHT or HIGHLIGHT==\"None\" then return end\n local col={Red={0.85,0.08,0.06,0.95},Blue={0.12,0.32,0.90,0.95},White={0.95,0.95,0.95,0.95},Yellow={0.95,0.80,0.12,0.95}}\n col=col[HIGHLIGHT]\n if not col then return end\n lastFace=tableFace()\n local y=0.02*lastFace\n local r=0.325\n local segs=48\n for i=0,segs-1 do\n  local a=i*(2*math.pi/segs)\n  local deg=i*(360/segs)+90\n  self.createButton({click_function=\"noHighlightClick\",function_owner=self,label=\"\",position={math.sin(a)*r,y,math.cos(a)*r},rotation={0,deg,0},width=40,height=12,color=col,font_size=1,tooltip=\"\"})\n end\nend\nfunction onDrop() applyHighlight() end\nfunction onUpdate()\n if not HIGHLIGHT or HIGHLIGHT==\"None\" then return end\n local sign=tableFace()\n if sign~=lastFace then applyHighlight() end\nend\nfunction noHighlightClick() end\n",
+      "LuaScriptState": "None",
+      "XmlUI": "",
+      "Rigidbody": {
+        "Mass": 1.21249986,
+        "Drag": 0.1,
+        "AngularDrag": 0.1,
+        "UseGravity": true
+      }
+    }
+  ]
+}
